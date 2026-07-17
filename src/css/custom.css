@@ -1,0 +1,404 @@
+/**
+ * Meridian (Corporate Teal) theme for Docusaurus.
+ * Palette and typography ported from the original Meridian template:
+ *  - Primary teal #0d9488 (dark #0f766e, light #2dd4bf, tint #f0fdfa, border #99f6e4)
+ *  - Page background #f0f5fa, white cards with #e2e8f0 borders, 12px radius
+ *  - Headings #0f172a, body #475569, muted #94a3b8
+ *  - Fonts: Nunito Sans (UI/body), JetBrains Mono (code)
+ */
+
+:root {
+  --ifm-color-primary: #0d9488;
+  --ifm-color-primary-dark: #0c857b;
+  --ifm-color-primary-darker: #0b7e74;
+  --ifm-color-primary-darkest: #0f766e;
+  --ifm-color-primary-light: #10a396;
+  --ifm-color-primary-lighter: #14b8a6;
+  --ifm-color-primary-lightest: #2dd4bf;
+
+  --meridian-bg: #f0f5fa;
+  --meridian-card-border: #e2e8f0;
+  --meridian-teal-tint: #f0fdfa;
+  --meridian-teal-border: #99f6e4;
+  --meridian-heading: #0f172a;
+  --meridian-body: #475569;
+  --meridian-muted: #64748b;
+  --meridian-faint: #94a3b8;
+
+  --ifm-font-family-base: 'Nunito Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-font-family-monospace: 'JetBrains Mono', SFMono-Regular, Menlo, monospace;
+  --ifm-font-color-base: var(--meridian-body);
+  --ifm-heading-color: var(--meridian-heading);
+  --ifm-heading-font-weight: 800;
+
+  --ifm-background-color: var(--meridian-bg);
+  --ifm-navbar-background-color: #ffffff;
+  --ifm-navbar-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --ifm-toc-border-color: var(--meridian-card-border);
+
+  --ifm-code-font-size: 85%;
+  --ifm-code-background: var(--meridian-teal-tint);
+  --ifm-code-color: #0f766e;
+  --ifm-pre-line-height: 1.75;
+  --docusaurus-highlighted-code-line-bg: rgba(255, 255, 255, 0.07);
+
+  --ifm-footer-background-color: #0f172a;
+  --ifm-breadcrumb-color-active: #475569;
+}
+
+html {
+  background: var(--meridian-bg);
+}
+
+/* ─── Navbar ─────────────────────────────────────────────────────────────── */
+
+.navbar {
+  border-bottom: 1px solid var(--meridian-card-border);
+}
+
+.navbar__title {
+  font-weight: 800;
+  color: var(--meridian-heading);
+  letter-spacing: -0.02em;
+}
+
+.navbar__link {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--meridian-muted);
+  padding: 6px 14px;
+  border-radius: 6px;
+  margin: 0 2px;
+}
+
+.navbar__link:hover {
+  color: #0d9488;
+  background: var(--meridian-teal-tint);
+}
+
+.navbar__link--active {
+  color: #0d9488;
+  background: var(--meridian-teal-tint);
+  font-weight: 700;
+}
+
+/* ─── Doc sidebar (left) ─────────────────────────────────────────────────── */
+
+.theme-doc-sidebar-container {
+  background: #ffffff;
+  border-right: 1px solid var(--meridian-card-border) !important;
+}
+
+.menu {
+  padding: 1.25rem 0.75rem !important;
+  font-weight: 500;
+}
+
+/* Group labels — teal, small, bold (like Meridian's "Connectors / SIEM / Resources") */
+.menu__list-item-collapsible {
+  pointer-events: none;
+}
+
+.menu__list-item-collapsible .menu__link {
+  color: #0d9488;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.theme-doc-sidebar-item-category {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f1f5f9;
+}
+
+.theme-doc-sidebar-item-category:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Doc links */
+.theme-doc-sidebar-item-link .menu__link {
+  font-size: 0.875rem;
+  color: var(--meridian-body);
+  border-left: 3px solid transparent;
+  border-radius: 0 8px 8px 0;
+  padding: 8px 16px;
+}
+
+.theme-doc-sidebar-item-link .menu__link:hover {
+  background: var(--meridian-teal-tint);
+  color: #0d9488;
+}
+
+.theme-doc-sidebar-item-link .menu__link--active {
+  background: var(--meridian-teal-tint);
+  color: #0d9488;
+  border-left: 3px solid #0d9488;
+  font-weight: 700;
+}
+
+/* ─── Doc page body ──────────────────────────────────────────────────────── */
+
+.main-wrapper {
+  background: var(--meridian-bg);
+}
+
+/* Content column as a white Meridian card */
+article {
+  background: #ffffff;
+  border: 1px solid var(--meridian-card-border);
+  border-radius: 12px;
+  padding: 32px 36px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.theme-doc-breadcrumbs {
+  margin-bottom: 1.25rem !important;
+}
+
+.breadcrumbs__link {
+  font-size: 0.8rem;
+  color: #0d9488;
+  background: none !important;
+  padding: 0;
+}
+
+.breadcrumbs__item--active .breadcrumbs__link {
+  color: var(--meridian-body);
+  font-weight: 600;
+}
+
+.markdown h1,
+h1[class*='docTitle'] {
+  font-size: 1.9rem !important;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+/* h2 with the teal accent bar */
+.markdown h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 2.2rem;
+}
+
+.markdown h2::before {
+  content: '';
+  width: 4px;
+  height: 18px;
+  background: #0d9488;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.markdown {
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.markdown a {
+  font-weight: 600;
+}
+
+/* Pagination (prev/next) as Meridian cards */
+.pagination-nav__link {
+  background: #ffffff;
+  border: 1px solid var(--meridian-card-border);
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.pagination-nav__link:hover {
+  border-color: var(--meridian-teal-border);
+  box-shadow: 0 4px 20px rgba(13, 148, 136, 0.12);
+}
+
+.pagination-nav__sublabel {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--meridian-faint);
+}
+
+.pagination-nav__label {
+  font-weight: 700;
+  color: #0d9488;
+}
+
+/* ─── Table of contents (right) ──────────────────────────────────────────── */
+
+.table-of-contents {
+  font-size: 0.78rem;
+}
+
+.table-of-contents__link {
+  color: var(--meridian-faint);
+  font-weight: 500;
+  padding: 2px 0;
+}
+
+.table-of-contents__link:hover {
+  color: #0d9488;
+}
+
+.table-of-contents__link--active {
+  color: #0d9488;
+  font-weight: 700;
+}
+
+/* ─── Code blocks ────────────────────────────────────────────────────────── */
+
+div[class*='codeBlockContainer'] {
+  border: 1px solid #334155;
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+div[class*='codeBlockTitle'] {
+  background: #243040 !important;
+  border-bottom: 1px solid #334155 !important;
+  color: var(--meridian-muted) !important;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.7rem !important;
+}
+
+.prism-code {
+  font-size: 0.78rem;
+}
+
+/* Copy / word-wrap buttons on dark blocks */
+div[class*='buttonGroup'] button {
+  background: rgba(13, 148, 136, 0.12);
+  border: 1px solid rgba(13, 148, 136, 0.3);
+  color: #2dd4bf;
+}
+
+/* Inline code — teal tint pill */
+code {
+  border: 1px solid var(--meridian-teal-border);
+  border-radius: 4px;
+}
+
+/* ─── Admonitions ────────────────────────────────────────────────────────── */
+
+/* Tip → Meridian teal callout */
+.theme-admonition-tip {
+  background: var(--meridian-teal-tint);
+  border: 1px solid var(--meridian-teal-border);
+  border-radius: 8px;
+  box-shadow: none;
+  color: #0f766e;
+}
+
+.theme-admonition-tip a,
+.theme-admonition-tip code {
+  color: #0f766e;
+}
+
+/* Warning / caution → Meridian amber troubleshooting card */
+.theme-admonition-warning,
+.theme-admonition-caution {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  box-shadow: none;
+  color: #78350f;
+}
+
+.theme-admonition-warning [class*='admonitionHeading'],
+.theme-admonition-caution [class*='admonitionHeading'] {
+  color: #92400e;
+}
+
+/* ─── Meridian pills (used in doc pages via MDX) ─────────────────────────── */
+
+.pill {
+  display: inline-block;
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-weight: 700;
+  margin-right: 8px;
+}
+
+.pill--teal {
+  background: var(--meridian-teal-tint);
+  color: #0d9488;
+  border: 1px solid var(--meridian-teal-border);
+}
+
+.pill--green {
+  background: #f0fdf4;
+  color: #16a34a;
+  border: 1px solid #bbf7d0;
+}
+
+.pill--amber {
+  background: #fef9c3;
+  color: #a16207;
+  border: 1px solid #fde68a;
+}
+
+.pill--blue {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+/* ─── Homepage cards ─────────────────────────────────────────────────────── */
+
+.meridianCard {
+  display: block;
+  background: #ffffff;
+  border: 1px solid var(--meridian-card-border);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: left;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: box-shadow 0.15s, border-color 0.15s;
+  color: inherit;
+}
+
+.meridianCard:hover {
+  box-shadow: 0 4px 20px rgba(13, 148, 136, 0.12);
+  border-color: var(--meridian-teal-border);
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ─── Footer ─────────────────────────────────────────────────────────────── */
+
+.footer--dark {
+  --ifm-footer-background-color: #0f172a;
+}
+
+.footer__title {
+  color: #2dd4bf;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.footer__link-item {
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.footer__link-item:hover {
+  color: #2dd4bf;
+}
+
+.footer__copyright {
+  color: #64748b;
+  font-size: 0.8rem;
+}
